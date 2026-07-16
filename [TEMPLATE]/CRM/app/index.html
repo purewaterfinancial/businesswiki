@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRM</title>
+<meta name="theme-color" content="#0a0a0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="glass bar">
+  <div class="mark" aria-hidden="true"></div>
+  <div class="who"><h1 id="companyName">—</h1><p id="companySub">company index</p></div>
+  <input id="search" class="glass-inset" type="search" placeholder="Search everything" autocomplete="off">
+  <button id="installBtn" class="ghost" hidden>Install</button>
+</header>
+
+<nav id="pillarNav" class="glass rail" aria-label="Pillars"></nav>
+
+<main id="view"></main>
+
+<div class="fabs">
+  <button id="uploadFab" class="glass fab" title="Upload a document">&#8682;</button>
+  <button id="addFab" class="glass fab prime" title="New record">+</button>
+</div>
+
+<dialog id="modal" class="glass-modal"><div id="modalBody"></div></dialog>
+<div id="toast" class="glass toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+account_number,account_name,type,normal_balance,description,status
+1000,Cash,asset,debit,Cash and bank balances,active
+1100,Accounts Receivable,asset,debit,Amounts owed by customers,active
+1200,Inventory,asset,debit,Goods held for sale,active
+1500,Fixed Assets,asset,debit,Equipment and other long-lived assets,active
+2000,Accounts Payable,liability,credit,Amounts owed to suppliers,active
+2100,Credit Card Payable,liability,credit,Credit card balances,active
+2500,Loans Payable,liability,credit,Borrowings and loans,active
+3000,Owner Contributions,equity,credit,Capital contributed by the owner,active
+3100,Owner Draws,equity,debit,Capital withdrawn by the owner,active
+3900,Retained Earnings,equity,credit,Accumulated profits,active
+4000,Sales Revenue,revenue,credit,Revenue from products and services,active
+4900,Other Revenue,revenue,credit,Revenue outside normal operations,active
+5000,Cost of Goods Sold,expense,debit,Direct costs of goods and services sold,active
+5100,Payroll,expense,debit,Salaries and wages,active
+5200,Marketing,expense,debit,Advertising and marketing spend,active
+5300,Software & Subscriptions,expense,debit,SaaS and software costs,active
+5400,Professional Fees,expense,debit,"Legal, accounting, consulting",active
+5500,Rent & Facilities,expense,debit,Rent and office costs,active
+5900,Miscellaneous Expense,expense,debit,Expenses not covered elsewhere,active

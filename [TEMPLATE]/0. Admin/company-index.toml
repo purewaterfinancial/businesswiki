@@ -1,0 +1,60 @@
+# Company Index — the single source of truth for <Company Name>.
+#
+# Every other file in this company folder (databases, reports, documents,
+# wiki pages) refers to the company facts recorded HERE instead of
+# duplicating them. If a fact about the company changes, it changes here
+# first; everything else follows.
+#
+# Populated from company-index-form.md (see that file for the procedure).
+# NEVER store passwords, API keys, or other secrets in this file — record
+# WHERE credentials live (e.g. a password manager entry name), not the
+# credentials themselves.
+
+[identity]
+name = "<Company Name>"
+legal_name = ""
+entity_type = ""        # e.g. LLC, C-Corp, S-Corp, sole proprietorship
+jurisdiction = ""       # state/country of formation
+formation_date = ""     # YYYY-MM-DD
+tax_id = ""             # EIN or local equivalent
+description = ""        # one paragraph: what the company does
+
+[ownership]
+parent = "Purewater Ventures"
+ownership_pct = ""      # Purewater Ventures' stake, e.g. "100"
+principal = "Vivek Laungani (viveklaungani@gmail.com)"
+
+[contact]
+address = ""
+phone = ""
+email = ""
+website = ""
+
+[[people]]
+name = ""
+role = ""
+email = ""
+
+[brand]
+tagline = ""
+colors = []             # hex codes
+fonts = []
+assets_path = "0. Admin/Assets"
+
+[online]
+domains = []
+social = []             # e.g. "instagram: @handle"
+
+[finance]
+base_currency = "USD"
+fiscal_year_end = ""    # e.g. "12-31"
+accounting_basis = ""   # cash or accrual
+bank_accounts = []      # institution + account nickname only, never numbers/credentials
+
+[tools]
+accounts = []           # "tool — purpose — where credentials live"
+
+[meta]
+status = "template"     # template | active
+created = ""            # YYYY-MM-DD when instantiated
+updated = ""            # YYYY-MM-DD of last change
