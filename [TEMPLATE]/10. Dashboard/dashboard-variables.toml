@@ -1,0 +1,101 @@
+# Dashboard Variables — the single file that defines a client's financial
+# dashboard deployment. Companion to `0. Admin/company-index.toml` (identity
+# facts live THERE; deployment facts live HERE).
+#
+# Architecture being stamped (reference implementation: Cartel Hair Studio):
+#
+#   QuickBooks Online --(nightly GitHub Action: data-pipeline/qbo_sync.py)-->
+#   Airtable base --(read on page load)--> Next.js app on Vercel
+#   (Slack SSO auth · Basic Principle house skin · QBO OAuth bootstrap at /admin/qbo)
+#
+# Fill this in, then run:  python3 apply_dashboard_template.py
+# Two values (airtable.base_id, quickbooks.realm_id) don't exist until
+# mid-setup; leave them blank — the script stamps loud placeholders that you
+# patch during SETUP.md Phases 2 and 5.
+#
+# NEVER store secrets here — record secret NAMES and where the values live.
+
+[client]
+slug = ""                 # kebab-case machine name, e.g. "shriji-hls-estates" — used for repo, storage keys, imports
+display_name = ""         # exact brand string shown in the UI, e.g. ".Cartel Hair Studio" (dots/case preserved)
+short_name = ""           # conversational name used in copy, e.g. "Cartel Hair Studio"
+legal_name = ""           # e.g. "Cartel Hair Studio LLC" — appears in legal pages + Airtable base name
+client_domain = ""        # client's email domain for Slack SSO allowlist, e.g. "cartelstudio.co"
+description = ""          # one line for the <meta> description
+
+[source]
+# The pristine reference implementation the stamp is cut from.
+repo_path = "/Users/viveklaungani/Desktop/Cartel Hair Studio LLC"
+dest_path = ""            # where to create the new client's repo, e.g. "/Users/viveklaungani/Desktop/<Client> Dashboard"
+
+[airtable]
+base_name = ""            # convention: same as client.legal_name
+base_id = ""              # appXXXXXXXXXXXXXX — create an empty base first (SETUP.md Phase 2), then paste its id here
+pat_location = ""         # where the Airtable PAT lives, e.g. "1Password > Purewater > Airtable PAT (sync)"
+# One PAT can serve both consumers if scoped data.records:read+write + schema.bases:write on this base:
+#   Vercel env  AIRTABLE_TOKEN      (app reads)
+#   GH secret   AIRTABLE_PAT_SYNC   (nightly sync writes)
+
+[quickbooks]
+realm_id = ""             # client company realm — shown on the /admin/qbo success page after OAuth (SETUP.md Phase 5)
+environment = "production"
+intuit_app = "Purewater production Intuit app (shared across clients)"
+keys_location = ""        # where QBO_CLIENT_ID / QBO_CLIENT_SECRET live, e.g. "Intuit developer portal > Purewater app > Production keys"
+company_picker = ""       # exact selection path on Intuit's consent screen, e.g. "Purewater Financial -> .Cartel Hair Studio"
+# GOTCHA: QBOA client companies appear only AFTER selecting the firm on the picker.
+
+[github]
+org = "purewaterfinancial"
+repo = ""                 # convention: client.slug
+cron_utc = "0 10 * * *"   # nightly sync (10:00 UTC = 6:00 AM New York)
+# Repository-level Actions secrets (Settings > Secrets and variables > Actions > REPOSITORY secrets —
+# NOT environment secrets). Exact names; the workflow reads these:
+secrets = [
+  "AIRTABLE_PAT_SYNC",    # Airtable PAT (see [airtable])
+  "QBO_CLIENT_ID",        # Intuit production key
+  "QBO_CLIENT_SECRET",    # Intuit production key
+  "QBO_REFRESH_TOKEN",    # from /admin/qbo bootstrap; auto-rotates every run afterward
+  "QBO_REALM_ID",         # client realm id
+  "GH_PAT",               # fine-grained PAT, THIS repo only, permission: Secrets read+write (persists rotated token)
+]
+gh_pat_location = ""      # where GH_PAT lives + its expiry date (set a renewal reminder)
+
+[vercel]
+team = "purewaterfinancials-projects"
+project = ""              # convention: same as github.repo
+prod_url = ""             # "<project>.vercel.app" — also the Intuit redirect-URI host
+custom_domain = ""        # optional, e.g. "cartel.purewaterfinancial.com" (needs a CNAME)
+# Environment variables (Production scope): AUTH_SECRET, AUTH_SLACK_ID, AUTH_SLACK_SECRET,
+# AUTH_ALLOWED_DOMAINS, DATA_SOURCE=airtable, AIRTABLE_TOKEN, QBO_CLIENT_ID, QBO_CLIENT_SECRET.
+
+[auth]
+slack_app = "Book of Business Slack OAuth app (shared) — register this project's redirect URI"
+allowed_domains = ["purewaterfinancial.com"]   # + client_domain if the client gets access
+allowed_emails = []       # one-off exceptions outside those domains
+
+[periods]
+# Fiscal years shown in the dashboard, newest first in history_years. The
+# ytd_year becomes the dynamic YTD period (the nightly sync extends its end
+# date to 'today' automatically).
+ytd_year = 2026
+history_years = [2025, 2024, 2023]
+
+[coa]
+# The genuinely per-client layer — NOT string-substitutable. After stamping:
+# export the client's Chart of Accounts from QBO (with account NUMBERS enabled)
+# and have Claude regenerate data-pipeline/coa_mapping.py + person_overrides.py
+# from it (classification: income/cogs/opex/asset/liability/equity + dashboard
+# categories + the people-code map). Reference: the Cartel versions.
+coa_export_csv = ""       # path to the client's CoA export
+clearing_account = ""     # POS/payments clearing account name, e.g. "Squire Clearing" — the cash card counts it as cash-in-transit
+pos_system = ""           # e.g. "Squire", "Stripe", "Toast" — drives bank-rule + revenue-journal conventions
+account_numbers_enabled = true   # required for JE imports ("I00017 Sales" format)
+
+[branding]
+skin = "basic-principle"  # baked into the template (paper #f5f1ea · ink #1a1a1a · violet #5C00FF · orange #FF5E1A · Courier Prime + DM Sans)
+storage_prefix = ""       # localStorage key prefix; defaults to client.slug
+
+[meta]
+status = "template"       # template | active
+created = ""              # YYYY-MM-DD when stamped
+updated = ""
